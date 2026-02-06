@@ -1,0 +1,48 @@
+#include <iostream>
+#include <iomanip>
+#include <limits>
+
+using namespace std;
+
+int main() {
+    double number;
+    double sum = 0;
+    int count = 0;
+    
+    cout << fixed << setprecision(2);
+    
+    cout << "Программа для вычисления среднего арифметического чисел\n";
+    cout << "Введите числа (0 для завершения ввода):\n\n";
+    
+    // Бесконечный цикл while с обработкой ошибок
+    while (true) {
+        cout << "[ + ] Введите число: ";
+        cin >> number;
+        
+        // Проверка на корректность ввода
+        if (cin.fail()) {
+            cin.clear(); // Сброс флага ошибки
+            cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Очистка буфера
+            cout << "[ ! ] Ошибка! Пожалуйста, введите число.\n";
+            continue;
+        }
+        
+        // Проверка условия завершения
+        if (number == 0) {
+            break;
+        }
+        
+        sum += number;
+        count++;
+    }
+    
+    // Проверка, были ли введены числа кроме 0
+    if (count > 0) {
+        double average = sum / count;
+        cout << "\n[ + ] Среднее арифметическое: " << average << endl;
+    } else {
+        cout << "\n[ ! ] Не было введено ни одного числа!" << endl;
+    }
+    
+    return 0;
+}
